@@ -1,3 +1,8 @@
+import type {
+  CompletedDownload,
+  DownloadFilter,
+  InProgressDownload,
+} from '@/types/download';
 import type { MediaFormat } from '@/types/format';
 import type { Media } from '@/types/media';
 import type { Playlist } from '@/types/playlist';
@@ -103,6 +108,60 @@ export const playlists: Playlist[] = [
 
 export const libraryTabs = ['Playlists', 'Watch Later', 'History'] as const;
 export type LibraryTab = (typeof libraryTabs)[number];
+
+/** Static download mocks — ported from Lovable `streamvault-data.ts`. UI-only. */
+export const downloadFilters = ['All', 'Video', 'Audio'] as const satisfies readonly DownloadFilter[];
+
+export const inProgressDownloads: InProgressDownload[] = [
+  {
+    id: 'd1',
+    title: 'Switzerland 4K – Relaxing Nature',
+    format: '2160p · MP4',
+    progress: 76,
+    sizeLabel: '1.12 GB / 1.48 GB',
+    thumbnail: thumbWaterfall,
+  },
+];
+
+export const completedDownloads: CompletedDownload[] = [
+  {
+    id: 'c1',
+    title: 'Lofi Hip Hop Radio',
+    format: 'MP3 · 320 kbps',
+    fileSize: '52 MB',
+    kind: 'audio',
+  },
+  {
+    id: 'c2',
+    title: 'The Future of Electric Vehicles',
+    format: '1080p · MP4',
+    fileSize: '310 MB',
+    kind: 'video',
+    thumbnail: thumbEv,
+  },
+  {
+    id: 'c3',
+    title: 'Deep Focus Music for Work & Study',
+    format: 'MP3 · 192 kbps',
+    fileSize: '95 MB',
+    kind: 'audio',
+  },
+  {
+    id: 'c4',
+    title: 'Cooking the Perfect Steak',
+    format: '720p · MP4',
+    fileSize: '180 MB',
+    kind: 'video',
+    thumbnail: thumbLofi,
+  },
+];
+
+/** Static storage usage mock — not device filesystem. */
+export const storageUsage = {
+  progress: 62,
+  left: 'Storage',
+  right: '26.4 GB free',
+} as const;
 
 export const videoFormats: MediaFormat[] = [
   { id: 'v-2160', label: '2160p (4K)', ext: 'MP4', size: '1.48 GB', kind: 'video' },
