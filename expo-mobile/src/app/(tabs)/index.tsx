@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Menu, MoreVertical, Search } from 'lucide-react-native';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { CategoryTab } from '@/components/mytube/CategoryTab';
 import { FeaturedCard } from '@/components/mytube/FeaturedCard';
@@ -34,7 +34,13 @@ export default function HomeScreen() {
           <Logo size={18} />
         </View>
         <View style={styles.headerRight}>
-          <Search size={IconSize.header} color={Colors.mutedForeground} />
+          <Pressable
+            onPress={() => router.push('/search')}
+            accessibilityRole="button"
+            accessibilityLabel="Search"
+            hitSlop={8}>
+            <Search size={IconSize.header} color={Colors.mutedForeground} />
+          </Pressable>
           <MoreVertical size={IconSize.header} color={Colors.mutedForeground} />
         </View>
       </View>

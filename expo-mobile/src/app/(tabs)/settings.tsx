@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { Heart, MoreVertical, Moon, Search, Sun } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -22,6 +23,7 @@ import { settingsRows } from '@/data/settings-data';
 type ThemePreview = 'dark' | 'light';
 
 export default function SettingsScreen() {
+  const router = useRouter();
   const [themePreview, setThemePreview] = useState<ThemePreview>('dark');
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
   const isLightPreview = themePreview === 'light';
@@ -41,7 +43,13 @@ export default function SettingsScreen() {
           <Logo size={18} />
         </View>
         <View style={styles.headerRight}>
-          <Search size={IconSize.header} color={Colors.mutedForeground} accessible={false} />
+          <Pressable
+            onPress={() => router.push('/search')}
+            accessibilityRole="button"
+            accessibilityLabel="Search"
+            hitSlop={8}>
+            <Search size={IconSize.header} color={Colors.mutedForeground} />
+          </Pressable>
           <MoreVertical
             size={IconSize.header}
             color={Colors.mutedForeground}

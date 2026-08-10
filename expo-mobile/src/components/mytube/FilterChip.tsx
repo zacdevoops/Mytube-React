@@ -7,14 +7,21 @@ type Props = {
   label: string;
   active?: boolean;
   onPress?: () => void;
+  accessibilityLabel?: string;
 };
 
-export function FilterChip({ label, active = false, onPress }: Props) {
+export function FilterChip({
+  label,
+  active = false,
+  onPress,
+  accessibilityLabel,
+}: Props) {
   if (active) {
     return (
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
         accessibilityState={{ selected: true }}
         style={styles.pressable}>
         <LinearGradient
@@ -32,6 +39,7 @@ export function FilterChip({ label, active = false, onPress }: Props) {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected: false }}
       style={styles.pressable}>
       <View style={[styles.chip, styles.chipInactive]}>
