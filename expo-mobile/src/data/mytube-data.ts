@@ -1,5 +1,6 @@
 import type { MediaFormat } from '@/types/format';
 import type { Media } from '@/types/media';
+import type { Playlist } from '@/types/playlist';
 
 const thumbWaterfall = require('../../assets/thumbs/thumb-waterfall.jpg');
 const thumbLofi = require('../../assets/thumbs/thumb-lofi.jpg');
@@ -90,6 +91,18 @@ export const recommended: Media[] = [
       'Technique-focused steak tutorial covering sear, rest, and seasoning. Development playback uses a public sample MP4.',
   },
 ];
+
+/** Static playlist mocks — ported from Lovable `streamvault-data.ts`. */
+export const playlists: Playlist[] = [
+  { id: 'p1', name: 'Chill Vibes', videoCount: 24, thumbnail: thumbLofi },
+  { id: 'p2', name: 'Tech Talks', videoCount: 18, thumbnail: thumbEv },
+  { id: 'p3', name: 'Workout Mix', videoCount: 32, thumbnail: thumbLake },
+  { id: 'p4', name: 'Documentaries', videoCount: 15, thumbnail: thumbWaterfall },
+  { id: 'p5', name: 'Live Concerts', videoCount: 9, thumbnail: thumbLofi },
+];
+
+export const libraryTabs = ['Playlists', 'Watch Later', 'History'] as const;
+export type LibraryTab = (typeof libraryTabs)[number];
 
 export const videoFormats: MediaFormat[] = [
   { id: 'v-2160', label: '2160p (4K)', ext: 'MP4', size: '1.48 GB', kind: 'video' },
