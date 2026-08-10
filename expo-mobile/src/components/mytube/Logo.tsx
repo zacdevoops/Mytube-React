@@ -34,7 +34,7 @@ export function Logo({ size = 18 }: Props) {
         />
       </LinearGradient>
       <Text style={styles.wordmark} numberOfLines={1}>
-        StreamVault
+        Mytube
       </Text>
     </View>
   );
