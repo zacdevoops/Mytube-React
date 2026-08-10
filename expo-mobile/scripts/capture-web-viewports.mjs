@@ -30,7 +30,7 @@ const routes = [
 async function waitForApp(page) {
   await page.waitForTimeout(2000);
   try {
-    await page.getByText('StreamVault').first().waitFor({ timeout: 45000 });
+    await page.getByText('Mytube').first().waitFor({ timeout: 45000 });
   } catch {
     try {
       await page.getByText(/Library|Downloads|Settings|Playback placeholder|Home/).first().waitFor({
